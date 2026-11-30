@@ -1,19 +1,25 @@
 import { useNavigate } from "react-router-dom";
+import { Registerschema } from "../Components/FormSchema/Registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import {Registerschema} from "../components/Formschema/Registerschema"
+import API from "../components/api";
 function Register() {
     const navigate=useNavigate();
     const {register, handleSubmit, formState:{errors}}=useForm({
         resolver: zodResolver(Registerschema)
     })
-    function onSubmit1(data){
-        console.log(data)
-        alert("register success")
-        navigate("/",{
-            state:data
-        })
+    const onSubmit1 = async (data) => {
+    console.log(data);
+    try {
+        const response = await API.post( "/api/users/register", data
+        );
+        console.log(response.data);
+        alert("Register Success");
+        navigate("/");
+    } catch (error) {
+        console.log(error);
     }
+};
     return (
         <>
         <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4 py-8">
@@ -39,7 +45,7 @@ function Register() {
             <input id="age" placeholder="Enter your age" type="number" {...register("age")} className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
             <p className="text-sm text-red-500">{errors.age?.message}</p>
             </div>
-            <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-200">Submit</button>
+            <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-200">Create Account</button>
         </form>
         </div>
         </>
