@@ -1,46 +1,75 @@
-import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/api";
+
 function Login() {
-  const [logindata,setLogindata]=useState({
-    username:"",
-    password:""
-  })
-  const navigate=useNavigate();
-const location=useLocation();
-    function handleChange(e){
-    setLogindata({...logindata,[e.target.name]:e.target.value})
-  }
-  function handlesubmit(event) {
-    event.preventDefault()
-    const registerdata = location.state;
-    console.log("Login Page:", logindata);
-    console.log("Registration Page:", registerdata);
-    if (
-  registerdata &&
-  logindata.username === registerdata.email &&
-  logindata.password === registerdata.password
-) {
-  navigate("/dashboard", {
-    state: logindata
+  //const[email, setEmail] = useState("")
+  //const[pass, setPass] = useState("")
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [logindata, setLogindata] = useState({
+    email: "",
+    password: "",
   });
-} else {
-  alert("Invalid Email or Password");
-}
+
+  function handlechange(e) {
+    e.preventDefault();
+    setLogindata({
+      ...logindata,
+      [e.target.name]: e.target.value,
+    });
   }
+
+  const handlesubmit = async (event) => {
+    event.preventDefault();
+    try{
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
+    }
+  };
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <form onSubmit={handlesubmit} className="w-full max-w-md flex flex-col gap-5 bg-white p-8 rounded-xl shadow-lg">
-        <h1 className="text-3xl font-bold text-center text-gray-800">Login</h1>
-        <div className="flex flex-col gap-2">
-        <label htmlFor="username" className="text-sm font-medium text-gray-700">Email</label><br/>
-        <input type="text" placeholder="Enter username"  name="username" onChange={handleChange} className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-blue-200"/></div>
-        <div className="flex flex-col gap-2">
-        <label htmlFor="password" className="text-sm font-medium text-gray-700">Password</label>
-        <input type="password" placeholder="Enter password"  name="password" required onChange={handleChange} className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"/>
-        </div>
-        <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-200">Login</button>
-      </form>
-    </div>
-  )
+    <>
+      <div className="flex flex-col justify-center items-center h-screen bg-gray-400">
+        <div className="text-blue-950 font-bold text-3xl mb-2">Login</div>
+        {/*}
+      <input type="email" required placeholder="Enter your email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
+      <input type="password" required placeholder="Enter your password" value={pass} onChange={(e)=>{setPass(e.target.value)} }/>
+      <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button>
+      <button type="submit" onClick={()=>print()}>Submit</button>
+      */}
+
+        <form onSubmit={handlesubmit} className="flex flex-col gap-3 bg-white p-4 rounded-2xl w-fit items-center">
+          
+          <label htmlFor="username" className="font-bold text-xl">User Name</label>
+          <label htmlFor="password" className="font-bold text-xl">Password</label>
+
+          <input
+            type="email"
+            required
+            id="username"
+            placeholder="Enter your email"
+            name="email"
+            onChange={handlechange}
+            className="p-2 border border-gray-400 w-80 rounded-2xl mb-5"
+          />
+          <input
+            type="password"
+            required
+            id="password"
+            placeholder="Enter your password"
+            name="password"
+            onChange={handlechange}
+            className="p-2 border border-gray-400 w-80 rounded-2xl"
+          />
+          <button type="submit" className="mt-10 bg-green-500 w-fit px-10 py-3 rounded-4xl">Submit</button>
+        </form>
+      </div>
+    </>
+  );
 }
-export default Login
+export default Login;
