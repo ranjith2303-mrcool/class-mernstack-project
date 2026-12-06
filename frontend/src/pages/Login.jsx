@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import API from "../components/api";
+import API from "../Components/api";
 import { jwtDecode } from "jwt-decode";
 
 

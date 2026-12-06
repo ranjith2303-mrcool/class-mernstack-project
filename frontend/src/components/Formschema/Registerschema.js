@@ -1,7 +1,7 @@
 import z from "zod";
-export const registerschema = z.object({
-    name:z.string().min(3,"Nmae must contain 3 letters"),
-    email:z.string().email("enter a valid email"),
-    password:z.string().min(8,"password must contain eight digits"),
-    age:z.coerce.number().min(18,"Age should be minimum of 18")
+export const Registerschema=z.object({
+    name:z.string().min(3,"Name must Contain 3 letter"),
+    email:z.string().email("Enetr a valid Email"),
+    password: z.string().min(8, "Password must contain 8 characters"),
+    age:z.coerce.number().min(18,"Age must be minimum of 18"),
 })

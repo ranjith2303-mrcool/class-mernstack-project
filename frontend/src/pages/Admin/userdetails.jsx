@@ -1,14 +1,12 @@
 import { useEffect } from "react";
-import API from "../../components/api";
+import API from "../../Components/api";
 import { useState } from "react";
-
-function Details() {
-    const [userdata, setUserdata] = useState([]);
+function UserDetails() {const [userdata, setUserdata] = useState([]);
       useEffect( () => {
         const getdata = async()=>{
             try {
               const token = localStorage.getItem("token")
-          const response = await API.get("/api/users/getusers",{
+          const response = await API.get("/api/users/getUsers",{
             headers:{
               Authorization: `Bearer ${token}`  
             }
@@ -52,4 +50,5 @@ function Details() {
       );
 }
 
-export default Details;
+
+export default UserDetails;
