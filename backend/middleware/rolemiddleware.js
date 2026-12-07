@@ -1,30 +1,21 @@
-const mongoose = require("mongoose");
-const userSchema=new mongoose.Schema({
-    name:{
-        type :String,
-        required :true,
-        minlength:[3,"name should be minimum of 3 char"],
-    },
-    email:{
-        type:String,
-        required:[true,"email is required"],
-        lowercase:true,
-        trim:true,
-        unique:true
-    },
-    password:{
-        type:String,
-        required:true,
-        minlength:8
-    },
-    age:{
-        type:Number,
-        required:true,
-        min:18
-    },
-    role:{
-        type:String,
-        default:"user"
-    }
+const authorizedrole = ( ... allowedRoles)=>{
+return (req, res, next) => {
+
+    if(!req.user){
+    return res.status("401").json({
+    success: false,
+
+    message: "Authentication required"
+
+       })
+     }
+      if(!allowedRoles. includes(req.user.role)){
+       return res. status(403).json({
+        success: false,
+              message: "you dont have permisson to access this resource"
+
 })
-module.exports=mongoose.model("User",userSchema);
+}
+next();}}
+
+module.exports = authorizedrole;

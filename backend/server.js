@@ -6,7 +6,8 @@ dotenv.config()
 connectDB()
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
-const errormiddleware = require("./middleware/errorhandlingmiddleware");
+const errormiddleware = require("./middleware/errorhandellingmiddleware");
+const limiter= require("./middleware/ratelimitmiddleware");
 const app = express()
 const allowedorigin=[
     "http://localhost:5173"
@@ -29,8 +30,9 @@ allowedHeader:["Content-type","Authorization"]
 
 app.use(cors(corsOperaton))
 app.use(express.json())
-app.use("/api/users", userRoutes);
-app.use("/api/users", authRoutes);
+app.use(limiter)
+app.use("/api/users",limiter, userRoutes);
+app.use("/api/users", limiter,authRoutes);
 app.use(errormiddleware);
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")

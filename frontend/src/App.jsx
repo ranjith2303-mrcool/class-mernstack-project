@@ -1,6 +1,4 @@
-
 import Dashboard from '../src/pages/dashboard'
-
 import Login from '../src/pages/login'
 import Projects from '../src/pages/projects'
 import './App.css'
