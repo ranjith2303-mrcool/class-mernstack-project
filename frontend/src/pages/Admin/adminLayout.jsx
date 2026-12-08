@@ -1,4 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
+
 function Admin() {
   return (
     <div className="bg-[rgb(2,28,81)] h-screen">
@@ -17,4 +18,5 @@ function Admin() {
     </div>
   );
 }
+
 export default Admin;

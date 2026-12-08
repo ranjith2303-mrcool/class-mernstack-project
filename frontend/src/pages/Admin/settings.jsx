@@ -1,7 +1,7 @@
-function AdminSettings() {
-    return ( <div>
-        <h1>Settings</h1>
-    </div>  );
+function Settings() {
+    return ( 
+        <div className="bg-amber-600 h-screen">admin settings</div>
+     );
 }
 
-export default AdminSettings;
+export default Settings;

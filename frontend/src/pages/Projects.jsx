@@ -1,10 +1,7 @@
-function Projects(){
-return (
-    <div>Projects are ready to show!!!!!<br></br>
-        <h1>cold slot </h1>
-        <h2>class project</h2>
-    </div>
-    
-  );
+function Projects() {
+    return (  
+        <div>Projects</div>
+    );
 }
-export default Projects
+
+export default Projects;

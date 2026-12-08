@@ -12,14 +12,16 @@ const authmiddleware = async (req, res, next) => {
         return res.status(400).json({
             success: false,
             message: "Access denied, Token required"
-        });
+        })
     }
+
     const token = authheader.split(" ")[1]
 
     const decoded = jwt.verify(
         token,
         process.env.JWT_SECRET
     )
+
     const user = await User.findById(decoded.id).select("_id role")
 
     if(!user){
@@ -28,6 +30,7 @@ const authmiddleware = async (req, res, next) => {
             message: "User account not found"
         })
     }
+
     req.user = {
         id: user._id,
         role: user.role
@@ -44,9 +47,10 @@ const authmiddleware = async (req, res, next) => {
         }
         return res.status(500).json({
             success: false,
-            message: "Authentication failed"
+            message: error.message
         })
     }
 
 }
-module.exports = authmiddleware 
+
+module.exports = authmiddleware
