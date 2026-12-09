@@ -17,6 +17,7 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
+    "https://class-mernstack-project-3ddp.vercel.app"
 
 ]
 
@@ -32,7 +33,7 @@ const corsOptions = {
         }
     },
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allowedHeader: ["Content-type","Authorization"]
+allowedHeaders: ["Content-type","Authorization"]
 }
 app.use(cors(corsOptions))
 app.use(express.json())
@@ -41,7 +42,7 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/auth", authRoutes);
 app.use("/api/users",limiter, userRoutes);
-app.use(errormiddleware)
+app.use(errormiddleware);
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")
 })
