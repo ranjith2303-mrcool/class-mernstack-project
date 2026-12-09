@@ -8,8 +8,7 @@ import Admin from "./pages/Admin/adminLayout.jsx";
 import AdminDashboard from "./pages/Admin/dashboard.jsx";
 import Details from "./pages/Admin/userdetails.jsx";
 import Settings from "./pages/Admin/settings.jsx";
-  function App() {
-    
+function App(){
     return ( 
       <BrowserRouter>
         <Routes>
@@ -28,6 +27,4 @@ import Settings from "./pages/Admin/settings.jsx";
     
     );
   }
-
-  export default App
-  ;
+export default App;
