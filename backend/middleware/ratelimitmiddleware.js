@@ -1,14 +1,10 @@
-const reatelimit = require("express-rate-limit");
-
-const limiter = reatelimit({
-    windowsMs: 1*60*1000,
-    limit: 5,
-    message:{
-        success: false,
-        message: "To many requests try after sometime"
-    },
-    //standardHeaders: "draft-8",
-    legacyHeaders: true
-})
+const rateLimit = require("express-rate-limit");
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 100,
+    message: "Too many requests. Please try again later.",
+    standardHeaders: true,
+    legacyHeaders: false
+});
 
 module.exports = limiter;
