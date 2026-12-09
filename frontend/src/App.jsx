@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Projects from "./pages/projects.jsx";
-import Login from "./pages/login.jsx";
-import Tasks from "./pages/tasks.jsx";
-import Dashboard from "./pages/dashboard.jsx";
-import Register from "./pages/register.jsx";
+import Projects from "./pages/Projects.jsx";
+import Login from "./pages/Login.jsx";
+import Tasks from "./pages/Tasks.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import Register from "./pages/Register.jsx";
 import Admin from "./pages/Admin/adminLayout.jsx";
 import AdminDashboard from "./pages/Admin/dashboard.jsx";
 import Details from "./pages/Admin/userdetails.jsx";
