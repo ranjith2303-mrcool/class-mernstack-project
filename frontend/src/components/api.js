@@ -1,5 +1,5 @@
-import axios from "axios"
+import axios from "axios";
 const API = axios.create({
-    baseURL:"https://class-mernstack-project-7qer.vercel.app"
-})
+    baseURL: "http://localhost:5001"
+});
 export default API;
